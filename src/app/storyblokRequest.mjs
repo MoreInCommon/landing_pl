@@ -1,3 +1,5 @@
+/* eslint-env es6 */
+
 // Storyblok wraps fetch exceptions in { message: error }. Next must receive
 // its original render-control exception, including when it is wrapped by SDKs.
 function errorChain(error) {
@@ -34,7 +36,9 @@ export async function requestStoryblok(api, url, params, options) {
     const errors = errorChain(error);
     const status = errors.find((item) => Number.isInteger(item.status) && item.status >= 100 && item.status <= 599)?.status;
     // Do not retain the raw cause/message: SDK errors can contain URLs/tokens.
-    throw new Error(`Storyblok request failed (${status ? `HTTP ${status}` : "network or SDK error"})`);
+    const requestError = new Error(`Storyblok request failed (${status ? `HTTP ${status}` : "network or SDK error"})`);
+    if (status) requestError.status = status;
+    throw requestError;
   }
   if (!response?.data) throw new Error("Storyblok returned an empty response");
   return response;

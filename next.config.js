@@ -11,6 +11,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/nasze-projekty/nowy-europarlament-w-obliczu-wyzwan-przyrodniczych-czego-oczekuja-polki-i-polacy",
+        destination: "/nasze-projekty/nowy-europarlament-w-obliczu-wyzwan-przyrodniczych",
+        permanent: true,
+      },
+      {
         source: "/kontakt",
         destination: "/kontakt/nasze-biuro",
         permanent: true,

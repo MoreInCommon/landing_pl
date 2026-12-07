@@ -45,6 +45,7 @@ test("legacy publication redirects are handled by middleware, other redirects re
   const config = require("../next.config.js");
   const redirects = await config.redirects();
   assert.deepEqual(redirects, [
+    { source: "/nasze-projekty/nowy-europarlament-w-obliczu-wyzwan-przyrodniczych-czego-oczekuja-polki-i-polacy", destination: "/nasze-projekty/nowy-europarlament-w-obliczu-wyzwan-przyrodniczych", permanent: true },
     { source: "/kontakt", destination: "/kontakt/nasze-biuro", permanent: true },
     { source: "/o-nas", destination: "/o-nas/zespol", permanent: true },
     { source: "/siedem-segmentow/dumni-patrioci", destination: "/siedem-segmentow/lojalni-hierarchisci", permanent: true },

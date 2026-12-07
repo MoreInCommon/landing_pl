@@ -29,6 +29,18 @@ test("real HTTP failures produce a useful error without returning undefined or e
   t.mock.method(globalThis, "fetch", async () => new Response(JSON.stringify({ error: params.token }), { status: 401, statusText: "Unauthorized" }));
   await assert.rejects(requestStoryblok(api(), "cdn/stories/home", params), (error) => {
     assert.equal(error.message, "Storyblok request failed (HTTP 401)");
+    assert.equal(error.status, 401);
+    assert.equal(error.cause, undefined);
+    assert.equal(error.stack.includes(params.token), false);
+    return true;
+  });
+});
+
+test("missing stories retain HTTP 404 so pages can render Next's not-found response", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response(JSON.stringify({ error: params.token }), { status: 404 }));
+  await assert.rejects(requestStoryblok(api(), "cdn/stories/nasze-projekty/missing", params), (error) => {
+    assert.equal(error.status, 404);
+    assert.equal(error.message, "Storyblok request failed (HTTP 404)");
     assert.equal(error.cause, undefined);
     assert.equal(error.stack.includes(params.token), false);
     return true;
